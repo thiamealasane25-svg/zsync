@@ -16,6 +16,7 @@ package zsync
 
 import (
 	"crypto/tls"
+	"flag"
 	"fmt"
 	"net/http"
 	"os"
@@ -31,6 +32,7 @@ import (
 
 // TestMain sets up and tears down the test environment
 func TestMain(m *testing.M) {
+	flag.Parse()
 	setup()
 	code := m.Run()
 	teardown()
@@ -48,6 +50,10 @@ var (
 )
 
 func setup() {
+	if testing.Short() {
+		return
+	}
+
 	// Get local machine IP address (excluding localhost)
 	// This is needed for proxy testing since Go's HTTP client doesn't proxy localhost requests
 	localIP := zstesting.GetLocalIP()
