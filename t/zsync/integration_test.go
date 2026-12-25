@@ -9,6 +9,7 @@ package main
 // AI: copilot / Claude Haiku
 
 import (
+	"flag"
 	"fmt"
 	"os"
 	"os/exec"
@@ -37,6 +38,7 @@ var (
 
 // TestMain sets up and tears down the test environment
 func TestMain(m *testing.M) {
+	flag.Parse()
 	setup()
 	code := m.Run()
 	teardown()
@@ -44,6 +46,10 @@ func TestMain(m *testing.M) {
 }
 
 func setup() {
+	if testing.Short() {
+		return
+	}
+
 	// Get local machine IP address (excluding localhost)
 	// This is needed for proxy testing since Go's HTTP client doesn't proxy localhost requests
 	localIP := zstesting.GetLocalIP()
